@@ -171,21 +171,28 @@ The line rules look for labels such as `Client:`, `Incident date:`, `Parties:`, 
 - Demo sign-in is a shared password in a local SQLite file. It is enough to show the access check. It is not office-grade authentication.
 - Text files only. No live email, no PDF text layer, no encryption story beyond the local file.
 - One checklist and one report template are implemented. A matter keeps the version it was created with.
+- The gate does not require any approved fact. A matter with no open conflict or unreadable file can be marked ready with an empty fact section.
+- After an extraction-incomplete flag is disposed as Deferred, that file no longer appears under Open questions. It is still listed under Documents with its note.
+- The CLI `show` command prints identifiers unmasked to intake staff. The reports and the workbench mask them.
 - The 120-second and 3-second targets are checked in tests. They are course ceilings, not a measured office number (Q5).
 
 ## Out of scope
 
 Legal conclusions, claim value, representation decisions, and any message or filing to a client, insurer, provider, court, or opposing party. Also out of scope: calendars, tasks, negotiations, docketing, live mailbox capture, and training on real client records.
 
-## Before you submit
+## Project record
 
-This repository is the running prototype. The course also asks for an updated solution-design report, a demonstration, and a presentation. Those are still yours:
+These are the course pieces that go with this repository.
 
-- Update the Assignment 2 report so it describes this prototype, what you observed, and what is still out of scope. Link this repository and the local run steps.
-- Record a short demo of the Nguyen conflict path and the Hale approval path, in your own words.
-- Fill in [docs/ai-assistance-log.md](docs/ai-assistance-log.md) after you review the code. Say what you kept, what you changed, and how you checked it.
-- Proof of demand is not claimed. A real intake interview is still open if you want that extra credit.
-- Q1, Q3, Q5, Q9, Q10, and Q11 were still unanswered by an office in Assignment 2. Say that plainly in the report.
+| Item | Where |
+| --- | --- |
+| Final Solution Design Report | A PDF turned in on Canvas. It covers the plan, this prototype, my December 1, 2026 runs, and what is still missing. |
+| Demo steps | "A path through the samples" above. Nguyen shows a blocked conflict. Hale shows the approval path. |
+| Requirement-to-test map | [docs/traceability.md](docs/traceability.md) |
+| Validation notes and my last runs | [docs/validation.md](docs/validation.md) |
+| AI assistance record | [docs/ai-assistance-log.md](docs/ai-assistance-log.md) |
+
+Not claimed: proof of demand from a real office. Questions Q1, Q3, Q5, Q9, Q10, and Q11 from Assignment 2 are still unanswered by an office. The prototype uses the careful rule for each one.
 
 ## License
 

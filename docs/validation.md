@@ -41,3 +41,27 @@ NFR-01 asks for a progress state if processing takes longer than 10 seconds. The
 The local rules miss unlabeled paragraphs. A remote model, if you enable one, still cannot approve a fact: excerpts that are not in the source are dropped, and status is applied only by a staff action. That parser is tested without calling a network.
 
 I have not timed this on a real four-document office scan. The 120-second figure is the course ceiling, and the suite only shows that these synthetic files finish well under it.
+
+## My runs on December 1, 2026
+
+Both runs used commit `dde912b`, Python 3.12.16, a new virtual environment, a throwaway database outside the repository (`INTAKE_DB` set to a file under `/tmp`), and `LLM_PROVIDER=fixture`. The second run followed the README steps from the start. The command output is saved with my course files.
+
+| Run | `pytest` result |
+| --- | --- |
+| About 4:39 PM ET | `30 passed, 1 warning in 2.64s` |
+| About 5:09 PM ET | `30 passed, 1 warning in 3.01s` |
+
+The warning is a Starlette DeprecationWarning from the test library. It did not fail a test.
+
+What I saw by hand, in both runs:
+
+- **Nguyen:** `ready` was blocked with "Open conflict on incident_date has no disposition and no winning value". A disposition that is not on the list was refused. After I set the conflict to Escalated to attorney, the gate passed. I accepted two facts and Ready worked. The attorney report showed only those two facts, the two missing items as open questions, and the conflict with both dates. Adding `later-insurer-note.txt` returned the matter to Returned for revision with a new date conflict, and the gate failed again.
+- **Hale:** the gate passed. I accepted ten facts and Ready worked. The attorney report masked the SSN and the account number.
+- **Ortiz:** the unreadable file, the file bound to another matter, and the `.pdf` gave no facts. Ready was blocked until I set the unreadable-file flag to Deferred.
+- **Access:** signed-out requests went to `/login`. `sam.patel` got "Matter not found" or "No access to this matter" and no sample data.
+
+Three things I found that the tests do not cover. They are listed under Known limitations in the README and I did not change the code for them:
+
+1. The gate passes with zero approved facts.
+2. A Deferred unreadable file drops out of Open questions.
+3. The CLI `show` view prints the sample SSN and account number unmasked.
